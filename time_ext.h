@@ -266,7 +266,7 @@ char *datetime_string(const struct datetime * const dt,const char *format,char b
                 case 'Y': l=snprintf(p,buffer_size,"%u",dt->year); break;
                 case 'M': l=snprintf(p,buffer_size,"%0*u",2,dt->month); break;
                 case 'D': l=snprintf(p,buffer_size,"%0*u",2,dt->day); break;
-                case 'W': l=snprintf(p,buffer_size,"%s","Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0Sun"+(dt->dow-1)*4); break;
+                case 'W': l=snprintf(p,buffer_size,"%s",("Mon\0Tue\0Wed\0Thu\0Fri\0Sat\0Sun")+((dt->dow-1)<<2)); break;
                 case 'h': l=snprintf(p,buffer_size,"%0*u",2,dt->hour); break;
                 case 'm': l=snprintf(p,buffer_size,"%0*u",2,dt->minute); break;
                 case 's': l=snprintf(p,buffer_size,"%0*u",2,dt->second); break;
